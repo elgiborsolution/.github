@@ -49,10 +49,10 @@ behaviour while the others use the new one.
 | `elgibor-solution/laravel-inventory` | 4.3 | 4.4.0 | minor: [UPGRADE.md, From 4.3 to 4.4](https://github.com/elgiborsolution/laravel-inventory/blob/main/UPGRADE.md#from-43-to-44) |
 | `e-solution/laravel-approval-flow` | 1.x | 2.0.0 | major: [UPGRADE.md, From 1.x to 2.0](https://github.com/elgiborsolution/laravel-approval-flow/blob/main/UPGRADE.md#from-1x-to-20) |
 | `elgibor-solution/laravel-form-builder` | 2.x | 3.0.0 | major: [UPGRADE.md, From 2.x to 3.0](https://github.com/elgiborsolution/laravel-form-builder/blob/main/UPGRADE.md#from-2x-to-30) |
-| `elgibor-solution/laravel-report-builder` | 2.x | 3.0.0 | major: [UPGRADE.md, From 2.x to 3.0](https://github.com/elgiborsolution/laravel-report-builder/blob/main/UPGRADE.md#from-2x-to-30) |
+| `elgibor-solution/laravel-report-builder` | 2.x | 3.1.0 | major: [UPGRADE.md, From 2.x to 3.0](https://github.com/elgiborsolution/laravel-report-builder/blob/main/UPGRADE.md#from-2x-to-30); 3.0→3.1: run `php artisan migrate` (string tenant ids) |
 | `elgibor-solution/laravel-database-encryption` | 2.x | 3.0.0 | major: [UPGRADE.md, From 2.x to 3.0](https://github.com/elgiborsolution/laravel-database-encryption/blob/main/UPGRADE.md#from-2x-to-30) |
 | `elgibor-solution/laravel-payment-bni` | 2.x | 3.0.0 | major: [UPGRADE.md, From 2.x to 3.0](https://github.com/elgiborsolution/laravel-payment-bni/blob/main/UPGRADE.md#from-2x-to-30) |
-| `elgibor-solution/laravel-payment-bri` | 3.x | 4.0.0 | major: [UPGRADE.md, From 3.x to 4.0](https://github.com/elgiborsolution/laravel-payment-bri/blob/main/UPGRADE.md#from-3x-to-40) |
+| `elgibor-solution/laravel-payment-bri` | 3.x | 4.1.0 | major: [UPGRADE.md, From 3.x to 4.0](https://github.com/elgiborsolution/laravel-payment-bri/blob/main/UPGRADE.md#from-3x-to-40); 4.0→4.1: optional `php artisan bri:scrub-secrets` |
 | `elgibor-solution/laravel-payment-bca` | 2.3 | 2.4.0 | minor: [UPGRADE.md, From 2.3 to 2.4](https://github.com/elgiborsolution/laravel-payment-bca/blob/main/UPGRADE.md#from-23-to-24) |
 | `elgibor-solution/laravel-whatsapp-meta` | 2.x | 3.0.0 | major: [UPGRADE.md, From 2.x to 3.0](https://github.com/elgiborsolution/laravel-whatsapp/blob/main/UPGRADE.md#from-2x-to-30) |
 | `elgibor-solution/laravel-chatwoot` | 2.x | 3.0.0 | major: [UPGRADE.md, From 2.x to 3.0](https://github.com/elgiborsolution/laravel-chatwoot/blob/main/UPGRADE.md#from-2x-to-30) |
