@@ -1,8 +1,7 @@
 # Package catalog
 
 Laravel packages of elgiborsolution, at the coordinated release of 2026-12-26, with the building blocks of 2026-12-27
-and the module generator releases of 2026-12-28. All are Apache-2.0 and on Packagist, except laravel-module-kit
-(not submitted yet: install it from a VCS repository, see the notes). Support matrix and upgrade paths: [COMPATIBILITY.md](COMPATIBILITY.md).
+and the module generator releases of 2026-12-28. All are Apache-2.0 and on Packagist. Support matrix and upgrade paths: [COMPATIBILITY.md](COMPATIBILITY.md).
 
 Every package requires PHP ^8.3, Laravel 12 or 13 and `elgibor-solution/laravel-support` ^1.1 (^1.2 for inventory 4.5 and `Sequence`). Each one ships
 `AGENTS.md` and `llms.txt` (for coding agents), `CHANGELOG.md`, `UPGRADE.md` (laravel-support: none yet, 1.x stays
@@ -36,7 +35,7 @@ routes or OpenAPI file, and its `AGENTS.md` is in the repository only (export-ig
 | [laravel-loki-logging](https://github.com/elgiborsolution/laravel-loki-logging) | `elgibor-solution/laravel-loki-logging` | `loki` log channel: buffered push to Grafana Loki | 3.0.0 | `composer require elgibor-solution/laravel-loki-logging` then `php artisan loki:install` | [README](https://github.com/elgiborsolution/laravel-loki-logging#readme), [AGENTS.md](https://github.com/elgiborsolution/laravel-loki-logging/blob/master/AGENTS.md) | — (no routes) |
 | [laravel-attachments](https://github.com/elgiborsolution/laravel-attachments) | `elgibor-solution/laravel-attachments` | Private tenant-scoped file attachments: sniffed type allow-lists, signed expiring downloads, S3 direct upload, ClamAV scanning | 1.0.0 | `composer require elgibor-solution/laravel-attachments` then `php artisan attachments:install` | [README](https://github.com/elgiborsolution/laravel-attachments#readme), [AGENTS.md](https://github.com/elgiborsolution/laravel-attachments/blob/main/AGENTS.md) | [`docs/openapi.json`](https://github.com/elgiborsolution/laravel-attachments/blob/main/docs/openapi.json) |
 | [laravel-documents](https://github.com/elgiborsolution/laravel-documents) | `elgibor-solution/laravel-documents` | Invoice, kwitansi, quotation, surat jalan, PO and 58/80 mm thermal receipts (HTML/PDF/ESC-POS), per-tenant branding, sandboxed tenant templates | 1.0.0 | `composer require elgibor-solution/laravel-documents` then `php artisan documents:install` | [README](https://github.com/elgiborsolution/laravel-documents#readme), [AGENTS.md](https://github.com/elgiborsolution/laravel-documents/blob/main/AGENTS.md) | [`docs/openapi.json`](https://github.com/elgiborsolution/laravel-documents/blob/main/docs/openapi.json) |
-| [laravel-module-kit](https://github.com/elgiborsolution/laravel-module-kit) | `elgibor-solution/laravel-module-kit` | Dev-only generator: `php artisan esol:make-module` turns a YAML module spec (`resources/module-spec.schema.json`, version 1) into migration, model, API, policy, permissions, menu, approval workflow, lifecycle, notifications and feature tests | 1.0.0 | VCS repository (see notes), then `composer require --dev elgibor-solution/laravel-module-kit` | [README](https://github.com/elgiborsolution/laravel-module-kit#readme), [llms.txt](https://github.com/elgiborsolution/laravel-module-kit/blob/main/llms.txt) | — (no routes; generated modules get `docs/openapi/<table>.json`) |
+| [laravel-module-kit](https://github.com/elgiborsolution/laravel-module-kit) | `elgibor-solution/laravel-module-kit` | Dev-only generator: `php artisan esol:make-module` turns a YAML module spec (`resources/module-spec.schema.json`, version 1) into migration, model, API, policy, permissions, menu, approval workflow, lifecycle, notifications and feature tests | 1.0.0 | `composer require --dev elgibor-solution/laravel-module-kit` | [README](https://github.com/elgiborsolution/laravel-module-kit#readme), [llms.txt](https://github.com/elgiborsolution/laravel-module-kit/blob/main/llms.txt) | — (no routes; generated modules get `docs/openapi/<table>.json`) |
 
 Frontend (npm, GitLab `e-solution/packages/ui-component`; merging a new version to main publishes it):
 
@@ -51,10 +50,9 @@ Notes:
 - `<pkg>:install` publishes the package config (and publish-only migrations or views), keeps existing files unless
   `--force`, never migrates or edits `.env`, and prints the remaining steps. Then `php artisan migrate` and, for
   packages with permissions, `php artisan authentication:sync-permissions`.
-- laravel-module-kit is not on Packagist yet. Add `{"type": "vcs", "url": "https://github.com/elgiborsolution/laravel-module-kit"}`
-  to the app's `repositories` (laravel-starter already has it). It is a dev dependency: generated code needs
-  laravel-support ^1.3 and laravel-authentication ^3.2 (plus approval-flow ^2.1, attachments ^1.0, whatsapp-meta /
-  email ^3.1 for the spec features that use them), not the kit.
+- laravel-module-kit is a dev dependency: generated code needs laravel-support ^1.3 and laravel-authentication ^3.2
+  (plus approval-flow ^2.1, attachments ^1.0, whatsapp-meta / email ^3.1 for the spec features that use them), not
+  the kit.
 - Publish-only migrations: payment-bni, payment-bri, botpress, chatwoot (only for database-stored config: `chatwoot:install --database-config`).
 - Composer vendors differ for historical reasons: `e-solution/laravel-approval-flow`, everything else `elgibor-solution/*`.
 - Shared conventions (all packages): response envelope opt-in with `ELGIBOR_RESPONSE_ENVELOPE` (default off: previous
