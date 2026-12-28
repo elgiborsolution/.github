@@ -10,6 +10,10 @@ backward compatible) and, when it has HTTP routes, `docs/openapi.json` (OpenAPI 
 in `x-permission`). Prefer the copies under `vendor/<composer name>/`: they match your installed version
 (laravel-support's AGENTS.md is in the repository only).
 
+laravel-module-kit is the exception: a dev-only generator that does not require laravel-support (the generated
+code needs it, see [COMPATIBILITY.md](COMPATIBILITY.md)), ships `llms.txt`, `CHANGELOG.md` and `UPGRADE.md` but no
+routes or OpenAPI file, and its `AGENTS.md` is in the repository only (export-ignored from the Composer package).
+
 | Repository | Composer name | Purpose | Version | Install | Docs | OpenAPI |
 |---|---|---|---|---|---|---|
 | [laravel-support](https://github.com/elgiborsolution/laravel-support) | `elgibor-solution/laravel-support` | Shared contracts: opt-in response envelope, routes helper, tenant resolver, `PaymentReceived`, gapless per-tenant document numbering (`Sequence`), status lifecycle (`HasLifecycle`), Indonesian region code rule, legacy-config checks, install-command helpers, lints | 1.3.0 | `composer require elgibor-solution/laravel-support` (installed with every package) | [README](https://github.com/elgiborsolution/laravel-support#readme), [AGENTS.md](https://github.com/elgiborsolution/laravel-support/blob/main/AGENTS.md) | — (no routes) |
@@ -38,8 +42,7 @@ Frontend (npm, GitLab `e-solution/packages/ui-component`; merging a new version 
 
 | Package | Purpose | Version |
 |---|---|---|
-| `@elgiborsolution/ui` | Angular components and design tokens | 0.4.0 |
-| `@elgiborsolution/ui` 0.5.0 | Approval panel, dependent select, and the schematic `ng generate @elgiborsolution/ui:module --spec <file> --path <dir>` that reads the same module spec | 0.5.0 pending (MR !4, publishing; not on npm yet) |
+| `@elgiborsolution/ui` | Angular components and design tokens; 0.5.0 adds the approval panel, dependent select, and the schematic `ng generate @elgiborsolution/ui:module --spec <file> --path <dir>` (options `--sharedPath`, `--prefix`, `--force`) that reads the same module spec as laravel-module-kit | 0.5.0 |
 | `@elgiborsolution/indonesian-regions` | Indonesian region dataset (codes match laravel-support's `IndonesianRegionCode`) | 0.1.0 |
 
 Notes:
